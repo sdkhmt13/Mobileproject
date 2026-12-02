@@ -23,6 +23,13 @@ interface BookDao {
     @Insert(onConflict = OnConflictStrategy.IGNORE)
     suspend fun insert(book: BookEntity)
 
+    @Query("SELECT * FROM books ORDER BY addedAt DESC")
+    suspend fun getAll(): List<BookEntity>
+
+    @Insert(onConflict = OnConflictStrategy.IGNORE)
+    suspend fun insertAll(books: List<BookEntity>): List<Long>
+
+
     // Update
     @Update
     suspend fun update(book: BookEntity)

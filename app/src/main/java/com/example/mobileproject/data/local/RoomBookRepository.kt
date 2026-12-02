@@ -22,4 +22,9 @@ class RoomBookRepository(private val dao: BookDao) : BookRepository {
     }
 
     override suspend fun removeBook(id: String) = dao.deleteById(id)
+
+    override suspend fun getAllBooks(): List<Book> = dao.getAll().map { it.toBook() }
+
+    override suspend fun addBooks(books: List<Book>): Int =
+        dao.insertAll(books.map { it.toEntity() }).count { it != -1L }
 }

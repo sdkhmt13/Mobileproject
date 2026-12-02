@@ -34,4 +34,18 @@ class InMemoryBookRepository(
     override suspend fun removeBook(id: String) {
         _shelf.update { list -> list.filterNot { it.id == id } }
     }
+
+
+    override suspend fun getAllBooks(): List<Book> = _shelf.value
+
+    override suspend fun addBooks(books: List<Book>): Int {
+        var added = 0
+        _shelf.update { list ->
+            val known = list.map { it.id }.toMutableSet()
+            val newBooks = books.filter { known.add(it.id) }
+            added = newBooks.size
+            list + newBooks
+        }
+        return added
+    }
 }

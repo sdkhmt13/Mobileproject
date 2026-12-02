@@ -8,4 +8,6 @@ interface BookRepository {
     suspend fun addBook(book: Book)
     suspend fun updateStatus(id: String, status: ReadingStatus)
     suspend fun removeBook(id: String)
+    suspend fun getAllBooks(): List<Book>
+    suspend fun addBooks(books: List<Book>): Int
 }
