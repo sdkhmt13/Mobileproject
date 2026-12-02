@@ -56,4 +56,24 @@ class InMemoryBookRepositoryTest {
     fun fakeSearch_blankQueryReturnsEmptyList() = runTest {
         assertTrue(FakeBookSearchRepository().search("  ").isEmpty())
     }
+
+
+    @Test
+    fun addBooks_skipsBooksAlreadyOnShelf() = runTest {
+        val added = repo.addBooks(
+            listOf(
+                Book("1", "Dune", "Frank Herbert"),
+                Book("3", "The Hobbit", "J.R.R. Tolkien"),
+                Book("3", "The Hobbit", "J.R.R. Tolkien")
+            )
+        )
+        assertEquals(1, added)
+        assertEquals(3, repo.shelf.first().size)
+    }
+
+    @Test
+    fun getAllBooks_returnsCurrentShelf() = runTest {
+        repo.removeBook("1")
+        assertEquals(listOf("2"), repo.getAllBooks().map { it.id })
+    }
 }

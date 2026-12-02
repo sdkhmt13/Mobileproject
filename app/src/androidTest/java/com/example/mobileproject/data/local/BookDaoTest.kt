@@ -55,4 +55,16 @@ class BookDaoTest {
         dao.deleteById("OL1W")
         assertNull(dao.getById("OL1W"))
     }
+
+    @Test
+    fun insertAll_ignoresBooksAlreadyInTable() = runTest {
+        dao.insert(dune)
+        val hobbit = dune.copy(id = "OL2W", title = "The Hobbit")
+
+        val ids = dao.insertAll(listOf(dune, hobbit))
+
+        assertEquals(1, ids.count { it != -1L })
+        assertEquals(2, dao.getAll().size)
+    }
+
 }
