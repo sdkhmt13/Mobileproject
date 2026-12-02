@@ -19,20 +19,26 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.mobileproject.data.settings.ThemeMode
+import com.example.mobileproject.ui.state.BackupUiState
 import com.example.mobileproject.viewmodel.BackupViewModel
 import com.example.mobileproject.viewmodel.SettingsViewModel
 
@@ -46,6 +52,21 @@ fun SettingsScreen(
     onBack: () -> Unit
 ) {
     val themeMode by viewModel.themeMode.collectAsStateWithLifecycle()
+    val backupState by backupViewModel.uiState.collectAsStateWithLifecycle()
+    val isWorking = backupState is BackupUiState.Working
+    val snackbarHostState = remember { SnackbarHostState() }
+
+    LaunchedEffect(backupState) {
+        val message = when (val state = backupState) {
+            is BackupUiState.Done -> state.message
+            is BackupUiState.Error -> state.message
+            else -> null
+        }
+        if (message != null) {
+            snackbarHostState.showSnackbar(message)
+            backupViewModel.consumeResult()
+        }
+    }
 
     val exportLauncher = rememberLauncherForActivityResult(
         ActivityResultContracts.CreateDocument("application/json")
@@ -60,6 +81,7 @@ fun SettingsScreen(
     }
 
     Scaffold(
+        snackbarHost = { SnackbarHost(snackbarHostState) },
         topBar = {
             TopAppBar(
                 title = { Text("Settings") },
@@ -116,8 +138,14 @@ fun SettingsScreen(
             )
             Spacer(modifier = Modifier.height(12.dp))
 
+            if (isWorking) {
+                LinearProgressIndicator(modifier = Modifier.fillMaxWidth())
+                Spacer(modifier = Modifier.height(8.dp))
+            }
+
             Button(
                 onClick = { exportLauncher.launch(BACKUP_FILE_NAME) },
+                enabled = !isWorking,
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Text("Export shelf")
@@ -125,6 +153,7 @@ fun SettingsScreen(
             Spacer(modifier = Modifier.height(8.dp))
             OutlinedButton(
                 onClick = { importLauncher.launch(arrayOf("*/*")) },
+                enabled = !isWorking,
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Text("Import shelf")
