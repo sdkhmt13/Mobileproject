@@ -23,6 +23,8 @@ class ViewModelFactory(
             StatsViewModel(container.bookRepository)
         modelClass.isAssignableFrom(AddBookViewModel::class.java) ->
             AddBookViewModel(container.bookRepository)
+        modelClass.isAssignableFrom(BackupViewModel::class.java) ->
+            BackupViewModel(container.backupRepository)
         else -> throw IllegalArgumentException("Unknown ViewModel: $modelClass")
     } as T
 }

@@ -15,6 +15,7 @@ import com.example.mobileproject.ui.screens.SettingsScreen
 import com.example.mobileproject.ui.screens.ShelfScreen
 import com.example.mobileproject.ui.screens.StatsScreen
 import com.example.mobileproject.viewmodel.AddBookViewModel
+import com.example.mobileproject.viewmodel.BackupViewModel
 import com.example.mobileproject.viewmodel.BookDetailViewModel
 import com.example.mobileproject.viewmodel.SearchViewModel
 import com.example.mobileproject.viewmodel.SettingsViewModel
@@ -53,7 +54,13 @@ fun AppNavHost(container: AppContainer) {
         composable(Screen.Settings.route) {
             val settingsViewModel: SettingsViewModel =
                 viewModel(factory = ViewModelFactory(container))
-            SettingsScreen(viewModel = settingsViewModel, onBack = back)
+            val backupViewModel: BackupViewModel =
+                viewModel(factory = ViewModelFactory(container))
+            SettingsScreen(
+                viewModel = settingsViewModel,
+                backupViewModel = backupViewModel,
+                onBack = back
+            )
         }
 
         composable(Screen.Stats.route) {
