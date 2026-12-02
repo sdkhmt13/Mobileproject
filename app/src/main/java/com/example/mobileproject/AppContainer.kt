@@ -3,6 +3,8 @@ package com.example.mobileproject
 import android.content.Context
 import com.example.mobileproject.data.BookRepository
 import com.example.mobileproject.data.BookSearchRepository
+import com.example.mobileproject.data.backup.FileShelfBackupRepository
+import com.example.mobileproject.data.backup.ShelfBackupRepository
 import com.example.mobileproject.data.local.AppDatabase
 import com.example.mobileproject.data.local.RoomBookRepository
 import com.example.mobileproject.data.remote.OpenLibraryBookSearchRepository
@@ -23,5 +25,9 @@ class AppContainer(context: Context) {
 
     val settingsRepository: SettingsRepository by lazy {
         SettingsRepository(appContext)
+    }
+
+    val backupRepository: ShelfBackupRepository by lazy {
+        FileShelfBackupRepository(appContext, bookRepository)
     }
 }
