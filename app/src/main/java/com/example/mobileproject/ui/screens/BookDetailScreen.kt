@@ -14,6 +14,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -33,6 +34,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.mobileproject.ui.components.BookCover
 import com.example.mobileproject.ui.components.StatusChips
+import com.example.mobileproject.ui.state.BookDetailUiState
 import com.example.mobileproject.viewmodel.BookDetailViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -41,7 +43,8 @@ fun BookDetailScreen(
     viewModel: BookDetailViewModel,
     onBack: () -> Unit
 ) {
-    val book by viewModel.book.collectAsStateWithLifecycle()
+    val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+    val book = (uiState as? BookDetailUiState.Found)?.book
     var showDeleteDialog by remember { mutableStateOf(false) }
 
     Scaffold(
@@ -63,10 +66,17 @@ fun BookDetailScreen(
             )
         }
     ) { innerPadding ->
-        val current = book
+        when (val state = uiState) {
+            BookDetailUiState.Loading -> Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(innerPadding),
+                contentAlignment = Alignment.Center
+            ) {
+                CircularProgressIndicator()
+            }
 
-        if (current == null) {
-            Box(
+            BookDetailUiState.NotFound -> Box(
                 modifier = Modifier
                     .fillMaxSize()
                     .padding(innerPadding),
@@ -74,45 +84,48 @@ fun BookDetailScreen(
             ) {
                 Text("Book not found")
             }
-        } else {
-            Column(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .padding(innerPadding)
-                    .verticalScroll(rememberScrollState())
-                    .padding(16.dp),
-                verticalArrangement = Arrangement.spacedBy(8.dp)
-            ) {
-                BookCover(
-                    url = current.coverUrl,
-                    title = current.title,
+
+            is BookDetailUiState.Found -> {
+                val current = state.book
+                Column(
                     modifier = Modifier
-                        .size(width = 120.dp, height = 180.dp)
-                        .align(Alignment.CenterHorizontally)
-                )
-                Spacer(modifier = Modifier.height(8.dp))
-                Text(current.title, style = MaterialTheme.typography.headlineSmall)
-                Text(
-                    current.author,
-                    style = MaterialTheme.typography.titleMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-                current.year?.let { year ->
+                        .fillMaxSize()
+                        .padding(innerPadding)
+                        .verticalScroll(rememberScrollState())
+                        .padding(16.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    BookCover(
+                        url = current.coverUrl,
+                        title = current.title,
+                        modifier = Modifier
+                            .size(width = 120.dp, height = 180.dp)
+                            .align(Alignment.CenterHorizontally)
+                    )
+                    Spacer(modifier = Modifier.height(8.dp))
+                    Text(current.title, style = MaterialTheme.typography.headlineSmall)
                     Text(
-                        "First published: $year",
-                        style = MaterialTheme.typography.bodyMedium,
+                        current.author,
+                        style = MaterialTheme.typography.titleMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
+                    current.year?.let { year ->
+                        Text(
+                            "First published: $year",
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                    if (current.description.isNotBlank()) {
+                        Text(current.description, style = MaterialTheme.typography.bodyLarge)
+                    }
+                    Text("Status", style = MaterialTheme.typography.labelLarge)
+                    StatusChips(
+                        selected = current.status,
+                        onSelect = { status -> status?.let { viewModel.changeStatus(it) } },
+                        showAll = false
+                    )
                 }
-                if (current.description.isNotBlank()) {
-                    Text(current.description, style = MaterialTheme.typography.bodyLarge)
-                }
-                Text("Status", style = MaterialTheme.typography.labelLarge)
-                StatusChips(
-                    selected = current.status,
-                    onSelect = { status -> status?.let { viewModel.changeStatus(it) } },
-                    showAll = false
-                )
             }
         }
     }

@@ -27,7 +27,6 @@ fun BookCover(
     if (url == null) {
         CoverPlaceholder(title = title, modifier = shapedModifier)
     } else {
-        // Coil downloads the image by URL and caches it
         SubcomposeAsyncImage(
             model = url,
             contentDescription = "Cover of $title",
@@ -48,7 +47,6 @@ fun BookCover(
     }
 }
 
-// Shown when there is no cover URL or the image failed to load
 @Composable
 private fun CoverPlaceholder(title: String, modifier: Modifier = Modifier) {
     Box(

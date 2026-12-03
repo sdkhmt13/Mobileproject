@@ -1,6 +1,7 @@
 package com.example.mobileproject.ui.navigation
 
 import androidx.compose.runtime.Composable
+import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
@@ -26,7 +27,18 @@ import com.example.mobileproject.viewmodel.ViewModelFactory
 @Composable
 fun AppNavHost(container: AppContainer) {
     val navController = rememberNavController()
-    val back: () -> Unit = { navController.popBackStack() }
+
+    val back: () -> Unit = {
+        if (navController.previousBackStackEntry != null) {
+            navController.popBackStack()
+        }
+    }
+
+    val open: (String) -> Unit = { route ->
+        if (navController.currentBackStackEntry?.lifecycle?.currentState == Lifecycle.State.RESUMED) {
+            navController.navigate(route)
+        }
+    }
 
     NavHost(
         navController = navController,
@@ -37,11 +49,11 @@ fun AppNavHost(container: AppContainer) {
                 viewModel(factory = ViewModelFactory(container))
             ShelfScreen(
                 viewModel = shelfViewModel,
-                onBookClick = { id -> navController.navigate(Screen.Detail.createRoute(id)) },
-                onSearchClick = { navController.navigate(Screen.Search.route) },
-                onSettingsClick = { navController.navigate(Screen.Settings.route) },
-                onStatsClick = { navController.navigate(Screen.Stats.route) },
-                onAddClick = { navController.navigate(Screen.AddBook.route) }
+                onBookClick = { id -> open(Screen.Detail.createRoute(id)) },
+                onSearchClick = { open(Screen.Search.route) },
+                onSettingsClick = { open(Screen.Settings.route) },
+                onStatsClick = { open(Screen.Stats.route) },
+                onAddClick = { open(Screen.AddBook.route) }
             )
         }
 
