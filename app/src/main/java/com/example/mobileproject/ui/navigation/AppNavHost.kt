@@ -21,12 +21,17 @@ import com.example.mobileproject.viewmodel.SearchViewModel
 import com.example.mobileproject.viewmodel.SettingsViewModel
 import com.example.mobileproject.viewmodel.ShelfViewModel
 import com.example.mobileproject.viewmodel.StatsViewModel
-import com.example.mobileproject.viewmodel.ViewModelFactory
+import com.example.mobileproject.viewmodel.ViewModelFactoryhtrnjopl;,.erf
 
 @Composable
 fun AppNavHost(container: AppContainer) {
     val navController = rememberNavController()
-    val back: () -> Unit = { navController.popBackStack() }
+
+    val back: () -> Unit = {
+        if (navController.previousBackStackEntry != null) {
+            navController.popBackStack()
+        }
+    }
 
     NavHost(
         navController = navController,
