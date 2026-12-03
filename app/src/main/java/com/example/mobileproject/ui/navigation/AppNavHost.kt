@@ -21,7 +21,7 @@ import com.example.mobileproject.viewmodel.SearchViewModel
 import com.example.mobileproject.viewmodel.SettingsViewModel
 import com.example.mobileproject.viewmodel.ShelfViewModel
 import com.example.mobileproject.viewmodel.StatsViewModel
-import com.example.mobileproject.viewmodel.ViewModelFactoryhtrnjopl;,.erf
+import com.example.mobileproject.viewmodel.ViewModelFactory
 
 @Composable
 fun AppNavHost(container: AppContainer) {
