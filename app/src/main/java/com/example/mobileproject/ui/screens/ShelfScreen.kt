@@ -2,7 +2,9 @@ package com.example.mobileproject.ui.screens
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -11,6 +13,7 @@ import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.Star
+import androidx.compose.material3.Button
 import androidx.compose.material3.CenterAlignedTopAppBar
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FloatingActionButton
@@ -51,9 +54,11 @@ fun ShelfScreen(
                     IconButton(onClick = onSearchClick) {
                         Icon(Icons.Filled.Search, contentDescription = "Search books")
                     }
+
                     IconButton(onClick = onStatsClick) {
                         Icon(Icons.Filled.Star, contentDescription = "Statistics")
                     }
+
                     IconButton(onClick = onSettingsClick) {
                         Icon(Icons.Filled.Settings, contentDescription = "Settings")
                     }
@@ -65,6 +70,7 @@ fun ShelfScreen(
                 Icon(Icons.Filled.Add, contentDescription = "Add book manually")
             }
         }
+
     ) { innerPadding ->
         Column(
             modifier = Modifier
@@ -82,17 +88,27 @@ fun ShelfScreen(
                     modifier = Modifier.fillMaxSize(),
                     contentAlignment = Alignment.Center
                 ) {
-                    Text(
-                        text = when (filter) {
-                            null -> "Your shelf is empty.\nTap + to add a book."
-                            ReadingStatus.WANT -> "No books in your wishlist yet."
-                            ReadingStatus.READING -> "You are not reading anything right now."
-                            ReadingStatus.DONE -> "You have not finished any books yet."
-                        },
-                        textAlign = TextAlign.Center,
-                        modifier = Modifier.padding(32.dp)
-                    )
+                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                        Text(
+                            text = when (filter) {
+                                null -> "Your shelf is empty.\nFind a book online or tap + to add your own."
+                                ReadingStatus.WANT -> "No books in your wishlist yet."
+                                ReadingStatus.READING -> "You are not reading anything right now."
+                                ReadingStatus.DONE -> "You have not finished any books yet."
+                            },
+                            textAlign = TextAlign.Center,
+                            modifier = Modifier.padding(horizontal = 32.dp)
+                        )
+
+                        if (filter == null) {
+                            Spacer(modifier = Modifier.height(16.dp))
+                            Button(onClick = onSearchClick) {
+                                Text("Find books")
+                            }
+                        }
+                    }
                 }
+
             } else {
                 LazyColumn(
                     modifier = Modifier
