@@ -16,6 +16,20 @@ Built with Kotlin and Jetpack Compose for the CSS 216 Mobile Application Develop
 - **Backup**: export the shelf to a JSON file and import it back (advanced feature: File Storage)
 - Everything is kept after the app is closed and reopened
 
+## Screenshots
+
+| Shelf (dark) | Search | No results | Error + Retry |
+|---|---|---|---|
+| ![Shelf](docs/screenshots/Screenshot_20261203_133722.png) | ![Search](docs/screenshots/Screenshot_20261203_133832.png) | ![No results](docs/screenshots/Screenshot_20261203_133851.png) | ![Error](docs/screenshots/Screenshot_20261203_133909.png) |
+
+| Book details | Add book | Add book validation | Statistics |
+|---|---|---|---|
+| ![Details](docs/screenshots/Screenshot_20261203_133930.png) | ![Add book](docs/screenshots/Screenshot_20261203_133958.png) | ![Validation](docs/screenshots/Screenshot_20261203_134006.png) | ![Statistics](docs/screenshots/Screenshot_20261203_134024.png) |
+
+| Settings and Backup (dark) | Empty shelf (dark) | Empty shelf (light) |
+|---|---|---|
+| ![Settings](docs/screenshots/Screenshot_20261203_134039.png) | ![Empty dark](docs/screenshots/Screenshot_20261203_134102.png) | ![Empty light](docs/screenshots/Screenshot_20261203_134114.png) |
+
 ## Technologies
 
 | Area | Technology |
@@ -78,6 +92,5 @@ Built with Kotlin and Jetpack Compose for the CSS 216 Mobile Application Develop
 **Altynay Ibrayeva** — navigation, UI and integration
 - Week 12: Navigation Compose (`Screen`, `AppNavHost`), Book Detail screen, reusable `BookCard` and `StatusChips`, theme
 - Week 13: DataStore theme (`SettingsRepository`, Settings screen, theme in `MainActivity`), Coil covers (`BookCover`), Statistics and Add Book screens, delete confirmation
-- Week 14: manual testing (`docs/TESTING.md`), bug fixes, empty shelf state, app name and icon, README and screenshots, defense script
-
+- Week 14: manual testing (`docs/TESTING.md`), bug fixes (double Back, double tap, "Book not found" flash), empty shelf state, app name and icon, README and screenshots
 Commit history: GitHub → Insights → Contributors.
