@@ -62,3 +62,22 @@ Built with Kotlin and Jetpack Compose for the CSS 216 Mobile Application Develop
 - Unit tests: `InMemoryBookRepositoryTest`, `SearchViewModelTest`, `ShelfBackupSerializerTest`, `BackupViewModelTest`
 - Instrumented test (emulator): `BookDaoTest` for Room CRUD
 - Manual test checklist: [`docs/TESTING.md`](docs/TESTING.md)
+
+## Team and contributions
+
+**Azat Seidakhmet** — data layer
+- Week 12: `Book` model, repository, ViewModels for shelf, search and details
+- Week 13: Room database (`BookEntity`, `BookDao`, `AppDatabase`, `RoomBookRepository`), `AppContainer`, `BookTrackerApplication`, DAO tests
+- Week 14: backup file format and JSON serializer, reading and writing files on `Dispatchers.IO`, bulk insert in `BookDao`, backup tests
+
+**Serikbol Askar** — screens and networking
+- Week 12: Shelf and Search screens
+- Week 13: Retrofit and Open Library API (`data/remote/`), search states Loading / Success / Empty / Error with Retry, `SearchViewModel` tests
+- Week 14: backup UI (`BackupViewModel`, `BackupUiState`, Export / Import buttons with file pickers, Snackbar), MVVM check, search state on rotation, `BackupViewModel` tests
+
+**Altynay Ibrayeva** — navigation, UI and integration
+- Week 12: Navigation Compose (`Screen`, `AppNavHost`), Book Detail screen, reusable `BookCard` and `StatusChips`, theme
+- Week 13: DataStore theme (`SettingsRepository`, Settings screen, theme in `MainActivity`), Coil covers (`BookCover`), Statistics and Add Book screens, delete confirmation
+- Week 14: manual testing (`docs/TESTING.md`), bug fixes, empty shelf state, app name and icon, README and screenshots, defense script
+
+Commit history: GitHub → Insights → Contributors.
